@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thali Express – Food Delivery</title>
+<!-- Online ho to font aayega, offline me system font (Impact/Georgia) chalega -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Thali Express <small>· khau gali ki gaadi ·</small></h1>
+  <span id="status" class="status">Online</span>
+</header>
+
+<section class="hero">
+  <p class="plate">Horn OK Please</p>
+  <h2>Bhook lagi? Gaadi nikal padi.</h2>
+  <p class="sub">Dish chuno, details bharo, garam khana 30 minute me aapke darwaze par.</p>
+  <div class="search">
+    <input id="searchInput" type="text" placeholder="Dish search karo, jaise chicken, pasta…">
+    <button id="searchBtn">Search</button>
+  </div>
+</section>
+
+<nav id="categories" class="cats"></nav>
+<p id="message" class="message"></p>
+<main id="menu" class="menu"></main>
+
+<p id="orderMsg" class="order-msg"></p>
+
+<!-- Order details form -->
+<div id="checkout" class="modal" hidden>
+  <form id="checkoutForm" class="modal-box" novalidate>
+    <h3>Delivery details</h3>
+    <div class="dish-row">
+      <span id="dishName"></span>
+      <div class="qty">
+        <button type="button" id="qtyMinus" aria-label="Quantity kam karo">−</button>
+        <span id="qty">1</span>
+        <button type="button" id="qtyPlus" aria-label="Quantity badhao">+</button>
+      </div>
+    </div>
+    <label>Naam
+      <input id="custName" type="text" placeholder="Aapka pura naam">
+    </label>
+    <label>Mobile number
+      <input id="custPhone" type="tel" maxlength="10" placeholder="10 digit number">
+    </label>
+    <label>Delivery address
+      <textarea id="custAddress" rows="3" placeholder="Ghar no., society, area, city"></textarea>
+    </label>
+    <label>Payment
+      <select id="custPay">
+        <option value="">-- Payment chuno --</option>
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Card</option>
+      </select>
+    </label>
+    <p id="formError" class="form-error"></p>
+    <p class="summary">Total: ₹<span id="checkoutTotal">0</span></p>
+    <div class="modal-actions">
+      <button type="button" id="cancelOrder" class="cancel-btn">Cancel</button>
+      <button type="submit" class="order-btn">Confirm order</button>
+    </div>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

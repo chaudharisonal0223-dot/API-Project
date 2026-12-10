@@ -1,0 +1,69 @@
+/* Theme: Indian truck art – bright paint, patterned borders, sign-board type */
+:root{
+  --paper:#fff3d6; --card:#fffaf0; --ink:#23205c; --muted:#5a557f;
+  --marigold:#f4a300; --rani:#d6246e; --leaf:#1e8c5a; --sky:#1f7fbf; --red:#c0392b;
+  --sign:"Rozha One",Impact,"Arial Black",serif;
+  --body:"Mukta","Segoe UI",system-ui,sans-serif;
+  /* truck-art border pattern */
+  --stripe:repeating-linear-gradient(135deg,var(--rani) 0 10px,var(--marigold) 10px 20px,var(--leaf) 20px 30px,var(--sky) 30px 40px);
+}
+@media (prefers-color-scheme:dark){:root{--paper:#16143a;--card:#221f52;--ink:#fff3d6;--muted:#c9c3ef}}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rani);outline-offset:2px}
+
+/* Header = truck ka bumper */
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:5;border-bottom:8px solid transparent;border-image:var(--stripe) 8}
+@media (prefers-color-scheme:dark){.top{background:#0d0b26}}
+.top h1{font-family:var(--sign);font-weight:400;font-size:1.6rem;flex:1;color:var(--marigold)}
+.top small{font-family:var(--body);font-size:.75rem;color:var(--paper);opacity:.8}
+.status{font-size:.8rem;padding:3px 12px;border:2px solid var(--leaf);border-radius:4px;color:#fff;background:var(--leaf);font-weight:700}
+.status.off{background:var(--red);border-color:var(--red)}
+
+/* Hero = number plate + painted sign */
+.hero{padding:36px 20px 20px;max-width:960px;margin:auto;text-align:center}
+.plate{display:inline-block;font-family:var(--sign);font-size:1.1rem;color:var(--ink);background:var(--marigold);padding:4px 18px;border:3px solid var(--ink);border-radius:6px;transform:rotate(-2deg);margin-bottom:14px}
+.hero h2{font-family:var(--sign);font-weight:400;font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.05;color:var(--rani);text-shadow:3px 3px 0 var(--marigold)}
+.sub{color:var(--muted);margin:10px auto 20px;max-width:46ch}
+.search{display:flex;gap:0;max-width:560px;margin:auto;border:3px solid var(--ink);border-radius:30px;overflow:hidden;background:var(--card)}
+.search input{flex:1;padding:12px 18px;border:0;background:transparent;color:var(--ink);font:inherit}
+.search button{background:var(--ink);color:var(--marigold);padding:0 22px;font-weight:800}
+@media (prefers-color-scheme:dark){.search button{background:var(--marigold);color:#16143a}}
+
+/* Categories = rangoli chips */
+.cats{display:flex;gap:10px;overflow-x:auto;padding:12px 20px;max-width:960px;margin:auto}
+.cats button{background:transparent;color:var(--ink);padding:6px 16px;border:2px dashed var(--ink);border-radius:20px;white-space:nowrap;font-weight:600}
+.cats button.active{background:var(--rani);color:#fff;border:2px solid var(--rani)}
+.message{max-width:960px;margin:4px auto;padding:0 20px;color:var(--muted);text-align:center}
+.order-msg{max-width:640px;margin:8px auto 12px;padding:0 20px;font-weight:700;color:var(--leaf);text-align:center}
+
+/* Dish cards = painted truck panels */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;padding:16px 20px 48px;max-width:960px;margin:auto}
+.dish{background:var(--card);display:flex;flex-direction:column;border:6px solid transparent;border-image:var(--stripe) 6;position:relative}
+.dish:nth-child(odd){transform:rotate(-.6deg)}
+.dish:nth-child(even){transform:rotate(.6deg)}
+.dish .pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:3.5rem;background:var(--marigold);overflow:hidden}
+.dish img{width:100%;height:100%;object-fit:cover}
+.dish .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dish h4{font-family:var(--sign);font-weight:400;font-size:1.15rem;line-height:1.2}
+.dish .price{position:absolute;top:10px;right:-8px;background:var(--rani);color:#fff;font-weight:800;padding:2px 12px;border-radius:4px 0 0 4px;box-shadow:2px 2px 0 var(--ink)}
+.dish button{margin-top:auto;background:var(--leaf);color:#fff;padding:9px;font-weight:800;border-radius:4px;border-bottom:4px solid #12603c}
+.dish button:active{transform:translateY(2px);border-bottom-width:2px}
+
+/* Order form = dhaba ka bill */
+.modal{position:fixed;inset:0;background:rgba(20,18,58,.7);display:grid;place-items:center;z-index:20;padding:16px}
+.modal[hidden]{display:none}
+.modal-box{background:var(--card);color:var(--ink);width:100%;max-width:420px;padding:22px;display:flex;flex-direction:column;gap:12px;border:8px solid transparent;border-image:var(--stripe) 8}
+.modal-box h3{font-family:var(--sign);font-weight:400;font-size:1.5rem;color:var(--rani)}
+.modal-box label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.modal-box input,.modal-box textarea,.modal-box select{font:inherit;padding:10px;border:2px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink)}
+.dish-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;padding-bottom:10px;border-bottom:2px dashed var(--muted)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;background:var(--marigold);color:#23205c;font-size:1.1rem;font-weight:800;border-radius:50%}
+.form-error{color:var(--red);min-height:1em;font-size:.9rem;font-weight:600}
+.summary{font-family:var(--sign);font-size:1.3rem;border-top:2px dashed var(--muted);padding-top:8px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.cancel-btn{background:transparent;color:var(--ink);padding:12px 16px;text-decoration:underline}
+.order-btn{background:var(--rani);color:#fff;padding:12px 18px;font-weight:800;border-radius:4px;border-bottom:4px solid #8f1748}
+@media (prefers-reduced-motion:reduce){.dish{transform:none!important}}
